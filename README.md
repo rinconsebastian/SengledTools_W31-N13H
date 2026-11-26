@@ -228,8 +228,9 @@ firmware mixed cold white from the RGB LEDs; Tasmota can do the same:
 |---|---|
 | `SetOption106 1` | Enables a *virtual color temperature* for RGBW bulbs. |
 | `VirtualCT {"153":"F8E2B480","500":"000000FF"}` | Coldest (153 mireds ≈ 6500 K) = R F8, G E2, B B4 + white LED 50%. Warmest (500 mireds ≈ 2000 K) = white LED only. Tones in between are blended. |
-| `Rule3 ON System#Boot DO VirtualCT {...} ENDON` + `Rule3 1` | **Required.** Tasmota does not save `VirtualCT` in flash, so without this rule the cold white goes back to bluish after every power cut. |
+| `Rule3 ON System#Init DO VirtualCT {...} ENDON` + `Rule3 1` | **Required.** Tasmota does not save `VirtualCT` in flash, so without this rule the cold white goes back to bluish after every power cut. |
 | `SetOption30 1` + `Emulation 2` | Hue emulation, so Alexa controls the bulb directly and locally. |
+| `PowerOnState 1` | When power comes back (wall switch or power cut), the bulb always turns **on**, with the last color and brightness it had. Without it, a bulb turned off by Alexa stays off after flipping the switch. Use `PowerOnState 3` to go back to "repeat last state". |
 
 **Tested cold-white values** (`RRGGBBWW`):
 
@@ -251,9 +252,9 @@ time. The bulb reboots after the first two:
 
 ```
 Backlog Template {"NAME":"Sengled W31-N13H","GPIO":[0,0,0,0,419,0,0,0,416,418,0,417,0,0],"FLAG":0,"BASE":18}; Module 0
-Backlog FriendlyName1 Sengled kitchen; DeviceName Sengled kitchen; SetOption30 1; SetOption106 1; Emulation 2
+Backlog FriendlyName1 Sengled kitchen; DeviceName Sengled kitchen; SetOption30 1; SetOption106 1; Emulation 2; PowerOnState 1
 VirtualCT {"153":"F8E2B480","500":"000000FF"}
-Rule3 ON System#Boot DO VirtualCT {"153":"F8E2B480","500":"000000FF"} ENDON
+Rule3 ON System#Init DO VirtualCT {"153":"F8E2B480","500":"000000FF"} ENDON
 Rule3 1
 ```
 

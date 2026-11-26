@@ -174,6 +174,13 @@ the [fast power-cycle recovery](https://tasmota.github.io/docs/Device-Recovery/)
 Wi-Fi again, enable the HTTP API and run `configure`. If your power is unreliable,
 `SetOption65 1` disables this feature (but you also lose this recovery path).
 
+**Alexa turned the bulb off, and flipping the wall switch doesn't turn it back on**
+With Tasmota's default (`PowerOnState 3`) the bulb repeats its last state when power
+returns, and that state was "off". `configure` sets `PowerOnState 1`: whenever power comes
+back the bulb turns on, with the last color and brightness it had. Side effect: after a
+power cut, all bulbs turn on. A software `Restart` does not trigger this, so test it with
+the real switch.
+
 **Alexa doesn't find the bulb**
 - Check that `Emulation` is `2` (`check`, or console `Emulation`).
 - The Echo and the bulb must be on the same network or VLAN.

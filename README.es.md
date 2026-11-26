@@ -229,8 +229,9 @@ Tasmota puede hacer lo mismo:
 |---|---|
 | `SetOption106 1` | Activa una *temperatura de color virtual* para bombillas RGBW. |
 | `VirtualCT {"153":"F8E2B480","500":"000000FF"}` | Lo más frío (153 mireds ≈ 6500 K) = R F8, G E2, B B4 + LED blanco al 50%. Lo más cálido (500 mireds ≈ 2000 K) = solo el LED blanco. Los tonos intermedios se mezclan. |
-| `Rule3 ON System#Boot DO VirtualCT {...} ENDON` + `Rule3 1` | **Obligatorio.** Tasmota no guarda `VirtualCT` en la memoria, así que sin esta regla el blanco frío vuelve a ser azulado tras cada corte de luz. |
+| `Rule3 ON System#Init DO VirtualCT {...} ENDON` + `Rule3 1` | **Obligatorio.** Tasmota no guarda `VirtualCT` en la memoria, así que sin esta regla el blanco frío vuelve a ser azulado tras cada corte de luz. |
 | `SetOption30 1` + `Emulation 2` | Emulación Hue, para que Alexa controle la bombilla de forma directa y local. |
+| `PowerOnState 1` | Al volver la energía (interruptor o corte de luz), la bombilla siempre se **enciende**, con el último color y brillo que tenía. Sin esto, una bombilla apagada por Alexa sigue apagada aunque se mueva el interruptor. Con `PowerOnState 3` vuelve a "repetir el último estado". |
 
 **Valores de blanco frío probados** (`RRGGBBWW`):
 
@@ -252,9 +253,9 @@ por una. La bombilla se reinicia después de las dos primeras:
 
 ```
 Backlog Template {"NAME":"Sengled W31-N13H","GPIO":[0,0,0,0,419,0,0,0,416,418,0,417,0,0],"FLAG":0,"BASE":18}; Module 0
-Backlog FriendlyName1 Sengled cocina; DeviceName Sengled cocina; SetOption30 1; SetOption106 1; Emulation 2
+Backlog FriendlyName1 Sengled cocina; DeviceName Sengled cocina; SetOption30 1; SetOption106 1; Emulation 2; PowerOnState 1
 VirtualCT {"153":"F8E2B480","500":"000000FF"}
-Rule3 ON System#Boot DO VirtualCT {"153":"F8E2B480","500":"000000FF"} ENDON
+Rule3 ON System#Init DO VirtualCT {"153":"F8E2B480","500":"000000FF"} ENDON
 Rule3 1
 ```
 

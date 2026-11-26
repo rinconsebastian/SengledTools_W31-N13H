@@ -178,6 +178,13 @@ Configura de nuevo el Wi-Fi, activa la HTTP API y ejecuta `configure`. Si tu
 electricidad es inestable, `SetOption65 1` desactiva esta función (pero también pierdes
 esta vía de recuperación).
 
+**Alexa apagó la bombilla y al mover el interruptor no vuelve a encender**
+Con el valor predeterminado de Tasmota (`PowerOnState 3`) la bombilla repite su último
+estado al volver la energía, y ese estado era "apagada". `configure` pone
+`PowerOnState 1`: siempre que vuelve la energía se enciende, con el último color y brillo
+que tenía. Efecto secundario: después de un corte de luz se encienden todas. Un `Restart`
+por software no lo activa, así que pruébalo con el interruptor real.
+
 **Alexa no encuentra la bombilla**
 - Comprueba que `Emulation` sea `2` (con `check`, o en la consola `Emulation`).
 - El Echo y la bombilla deben estar en la misma red o VLAN.

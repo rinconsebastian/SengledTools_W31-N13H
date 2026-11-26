@@ -392,7 +392,7 @@ def apply_virtual_ct(bulb, vct):
     """Set VirtualCT now and make it survive reboots via a boot rule."""
     payload = vct_json(vct)
     bulb.cmd(f"VirtualCT {payload}")
-    bulb.cmd(f"{CT_RULE} ON System#Boot DO VirtualCT {payload} ENDON")
+    bulb.cmd(f"{CT_RULE} ON System#Init DO VirtualCT {payload} ENDON")
     bulb.cmd(f"{CT_RULE} 1")
 
 
@@ -421,7 +421,7 @@ def cmd_configure(args):
         (f"Backlog FriendlyName1 {args.name}; DeviceName {args.name}; " + "; ".join(cfg["options"]), True),
     ]
     ct_cmds = [f"VirtualCT {vct_json(vct)}",
-               f"{CT_RULE} ON System#Boot DO VirtualCT {vct_json(vct)} ENDON",
+               f"{CT_RULE} ON System#Init DO VirtualCT {vct_json(vct)} ENDON",
                f"{CT_RULE} 1"]
     if args.dry_run:
         say("Commands that would be sent (Tasmota console syntax):")
@@ -455,6 +455,8 @@ def cmd_configure(args):
     for opt in ("SetOption30", "SetOption106"):
         if bulb.cmd(opt).get(opt) != "ON":
             problems.append(opt)
+    if bulb.cmd("PowerOnState").get("PowerOnState") != 1:
+        problems.append("PowerOnState")
     got_vct = bulb.cmd("VirtualCT").get("VirtualCT", {})
     for k, v in vct.items():
         if not str(got_vct.get(k, "")).upper().startswith(v.upper()):

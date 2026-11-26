@@ -1,5 +1,5 @@
 {
-  "_comment": "Tasmota parameters for the Sengled W31-N13H, verified on real bulbs (Tasmota 16.0.0). Used by w31n13h.py configure/calibrate. VirtualCT is not persisted by Tasmota, so the tool also writes Rule3 (ON System#Boot DO VirtualCT ...).",
+  "_comment": "Tasmota parameters for the Sengled W31-N13H, verified on real bulbs (Tasmota 16.0.0). Used by w31n13h.py configure/calibrate. VirtualCT is not persisted by Tasmota, so the tool also writes Rule3 (ON System#Init DO VirtualCT ...).",
   "model": "W31-N13H",
   "module": "Sengled WF863 (ESP8266EX), 2 MB flash",
   "template": {
@@ -17,7 +17,8 @@
   "options": [
     "SetOption30 1",
     "SetOption106 1",
-    "Emulation 2"
+    "Emulation 2",
+    "PowerOnState 1"
   ],
   "virtual_ct": {
     "153": "F8E2B480",
